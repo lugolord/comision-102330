@@ -1,4 +1,13 @@
-import { getFirestore, getDocs, collection, query, where, doc, getDoc } from "firebase/firestore"
+import { 
+  getFirestore, 
+  getDocs, 
+  collection, 
+  query, 
+  where, 
+  doc, 
+  getDoc,
+  addDoc 
+} from "firebase/firestore"
 import { app } from './config'
 
 const db = getFirestore(app)
@@ -51,5 +60,15 @@ export async function getProductDetail (id) {
     return {...docSnap.data(), id: docSnap.id}
   } else {
     console.log("¡El documento no existe!")
+  }
+}
+
+export const handleAddProduct = async (order) => {
+  try {
+    const docRef = await addDoc(collection(db, "orders"), order)
+    
+    return { ok: true, id: docRef.id }
+  } catch (error) {
+    return { ok: false, id: null }
   }
 }

@@ -5,6 +5,7 @@ import NotFound from '../components/NotFound'
 import ItemDetailContainer from '../components/ItemDetailContainer'
 import CartContainer from '../components/CartContainer'
 import Checkout from '../components/Checkout'
+import { Toaster } from 'react-hot-toast'
 
 function AppRouter () {
   return (
@@ -18,6 +19,7 @@ function AppRouter () {
         <Route path='/checkout' element={<Checkout />} />
         <Route path='*' element={<NotFound />} />
       </Routes>
+      <Toaster />
     </BrowserRouter>
   )
 }
