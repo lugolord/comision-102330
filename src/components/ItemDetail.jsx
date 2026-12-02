@@ -2,7 +2,7 @@ import ItemCount from './ItemCount'
 
 function ItemDetail ({ item }) {
   return (
-    <div className='px-50 grid md:grid-cols-2 gap-5 mt-5'>
+    <div className='px-5 grid md:grid-cols-2 md:px-50 gap-5 mt-5'>
       <img src={item.image} alt={item.name} className='w-full bg-white rounded' />
       <div className='flex flex-col justify-between gap-5'>
         <p>{item.name}</p>

@@ -1,1 +1,0 @@
-- solucionar error deploy al recargar la pagina de detalle

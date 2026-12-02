@@ -2,18 +2,21 @@ import { useNavigate } from 'react-router'
 import { serverTimestamp } from 'firebase/firestore'
 import { useCart } from '../hooks/useCart'
 import { handleAddProduct } from '../firebase/db'
+import { useContext } from 'react'
+import { AuthContext } from '../context/AuthContext'
 import toast from 'react-hot-toast'
 
 function Checkout () {
   const navigate = useNavigate()
   const { cart, clearCart } = useCart()
+  const { user } = useContext(AuthContext)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
 
     const form = e.target
     const name = form.name.value
-    const email = form.email.value
+    const email = user.email
     const phone = form.phone.value
     const address = form.address.value
 
@@ -34,6 +37,20 @@ function Checkout () {
     }
   }
 
+  if (!user || !cart.length) {
+    return (
+      <div>
+        <h2>Debes estar logueado y el carrito no puede estar vacio</h2>
+        <button onClick={() => navigate('/login')} className='btn btn-primary'>
+          ir al login
+        </button>
+        <button onClick={() => navigate('/')} className='btn btn-primary'>
+          ir a ver productos
+        </button>
+      </div>
+    )
+  }
+
   return (
     <div>
       <h2>checkout</h2>
@@ -46,16 +63,18 @@ function Checkout () {
             type="text" 
             className="input" 
             placeholder="Pepito Perez" 
+            required
           />
         </fieldset>
         <fieldset className="fieldset">
           <legend className="fieldset-legend">Email</legend>
           <input 
-            defaultValue={'pepito@gmail.com'} 
+            defaultValue={user.email} 
             id='email' 
             type="email" 
             className="input" 
             placeholder="pepito@gmail.com" 
+            required
           />
         </fieldset>
         <fieldset className="fieldset">
@@ -66,6 +85,7 @@ function Checkout () {
             type="text" 
             className="input" 
             placeholder="+5491123434545" 
+            required
           />
         </fieldset>
         <fieldset className="fieldset">
@@ -76,6 +96,7 @@ function Checkout () {
             type="text" 
             className="input" 
             placeholder="Konoha 123" 
+            required
           />
         </fieldset>
         <button className='btn'>finalizar compra</button>
