@@ -11,17 +11,30 @@ function ItemDetailContainer () {
     price: 0, 
     description: ''
   })
-
+  const [error, setError] = useState(null)
   const { id } = useParams()
 
   useEffect(() => {
     getProductDetail(id)
-      .then(data => setItem(data))
+      .then(data => {
+        if (data) {
+          setItem(data)
+          return
+        }
+
+        setError(true)
+      })
   }, [id])
+
+  if (error) {
+    return (
+      <h2>No existe este producto</h2>
+    )
+  }
 
   return (
     <>
-      {!item.name ? <ItemDetailSkeleton /> : <ItemDetail item={item} />}
+      {!item?.name ? <ItemDetailSkeleton /> : <ItemDetail item={item} />}
     </>
   )
 }

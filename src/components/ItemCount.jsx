@@ -1,14 +1,20 @@
 import { useState, useContext } from 'react'
 import { CartContext } from '../context/CartContext'
+import toast from 'react-hot-toast'
 
-// TODO: al agregar un producto en su maximo stock, no se pueda seguir agregando de ese producto
+// TODO: manejar el mensaje de la toast cuando ya esta el stock maximo agregado
 function ItemCount ({ item }) {
   const [count, setCount] = useState(1)
   const { addToCart } = useContext(CartContext)
 
   const handleIncrease = () => setCount(prev => prev + 1)
+
   const handleDecrease = () => setCount(prev => prev - 1)
-  const handleAddToCart = () => addToCart({...item, count})
+
+  const handleAddToCart = () => {
+    addToCart({...item, count})
+    toast.success(`Se agrego ${item.name} al carrito con exito!`, { position: 'bottom-right' })
+  }
 
   return (
     <div className='grid gap-2'>

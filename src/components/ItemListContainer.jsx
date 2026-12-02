@@ -6,19 +6,36 @@ import ItemListSkeleton from './ItemListSkeleton'
 
 function ItemListContainer () {
   const [items, setItems] = useState([])
+  const [error, setError] = useState(null)
   const { category } = useParams()
   
   useEffect(() => {
     if (category) {
       getFilterProducts(category)
-        .then(data => setItems(data))
+        .then(prods => {
+          if (!prods.length) {
+            setError(true)
+          } else {
+            setItems(prods)
+            setError(false)
+          }
+        })
       
       return
     }
 
     getProducts()
-      .then(data => setItems(data))
+      .then(data => {
+        setItems(data)
+        setError(false)
+      })
   }, [category])
+
+  if (error) {
+    return (
+      <h2 className='text-2xl text-center mt-20'>No existe esa categoria</h2>
+    )
+  }
 
   return (
     <>

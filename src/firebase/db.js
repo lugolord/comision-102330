@@ -41,8 +41,7 @@ export async function getFilterProducts (category) {
   const products = []
   
   if (querySnapshot.empty) {
-    console.log("No se encontraron documentos.")
-    return
+    return []
   }
 
   querySnapshot.forEach((doc) => {
@@ -59,7 +58,7 @@ export async function getProductDetail (id) {
   if (docSnap.exists()) {
     return {...docSnap.data(), id: docSnap.id}
   } else {
-    console.log("¡El documento no existe!")
+    return null
   }
 }
 

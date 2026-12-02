@@ -13,7 +13,7 @@ function CartProvider ({ children }) {
   const addToCart = item => {
     if (inCart(item)) {
       const cartCopy = cart.map(cartItem => {
-        if (cartItem.id === item.id) return {...item, count: cartItem.count + item.count}
+        if (cartItem.id === item.id) return {...item, count: (cartItem.count + item.count) <= cartItem.stock  ? cartItem.count + item.count : cartItem.count}
         
         return cartItem
       })
